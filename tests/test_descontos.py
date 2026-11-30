@@ -2,7 +2,8 @@ from decimal import Decimal
 
 import pytest
 
-from catalogo.descontos import DescontoPercentual, DescontoPorQuantidade, SemDesconto
+from catalogo.descontos import (DescontoPercentual, DescontoPorQuantidade,
+                                SemDesconto, criar_regra)
 
 
 def test_sem_desconto_multiplica_preco_pela_quantidade():
@@ -33,3 +34,14 @@ def test_desconto_por_quantidade_vale_a_partir_do_minimo():
 def test_percentual_invalido_e_rejeitado(percentual):
     with pytest.raises(ValueError):
         DescontoPercentual(percentual)
+
+
+def test_criar_regra_escolhe_a_classe_certa():
+    assert isinstance(criar_regra("nenhum"), SemDesconto)
+    assert isinstance(criar_regra("percentual", 15), DescontoPercentual)
+    assert isinstance(criar_regra("quantidade"), DescontoPorQuantidade)
+
+
+def test_criar_regra_desconhecida_e_rejeitada():
+    with pytest.raises(ValueError):
+        criar_regra("leve-12-pague-10")

@@ -51,3 +51,13 @@ def test_orcamento_de_produto_inexistente_levanta_erro(servico):
 def test_preco_zero_nao_e_aceito(servico):
     with pytest.raises(ValueError):
         servico.cadastrar("Bolo de teste", Categoria.BOLOS, "0")
+
+
+def test_atualizar_preco_muda_o_valor_do_orcamento(servico):
+    servico.atualizar_preco(1, "4.00")
+    assert servico.orcamento(1, 10) == Decimal("40.00")
+
+
+def test_atualizar_preco_para_zero_e_rejeitado(servico):
+    with pytest.raises(ValueError):
+        servico.atualizar_preco(1, "0")

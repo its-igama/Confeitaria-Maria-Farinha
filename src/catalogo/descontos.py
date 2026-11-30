@@ -51,3 +51,24 @@ class DescontoPorQuantidade(RegraDesconto):
         if quantidade >= self.quantidade_minima:
             return self._desconto.total(preco_unitario, quantidade)
         return SemDesconto().total(preco_unitario, quantidade)
+
+
+# Regra da casa da Maria Farinha: encomenda grande (50 ou mais) ganha 10%.
+QUANTIDADE_MINIMA_DA_CASA = 50
+PERCENTUAL_DA_CASA = 10
+
+
+def criar_regra(tipo, percentual=PERCENTUAL_DA_CASA,
+                quantidade_minima=QUANTIDADE_MINIMA_DA_CASA):
+    """Escolhe a regra de desconto pelo nome ('nenhum', 'percentual', 'quantidade').
+
+    Fica aqui, e não na CLI, para a camada de apresentação não conter
+    regra de negócio: ela só repassa o que o usuário pediu.
+    """
+    if tipo == "nenhum":
+        return SemDesconto()
+    if tipo == "percentual":
+        return DescontoPercentual(percentual)
+    if tipo == "quantidade":
+        return DescontoPorQuantidade(quantidade_minima, percentual)
+    raise ValueError(f"Tipo de desconto desconhecido: {tipo}.")
